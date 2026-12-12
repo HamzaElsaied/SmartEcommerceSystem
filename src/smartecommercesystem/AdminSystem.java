@@ -101,7 +101,7 @@ public class AdminSystem {
      * 2. المنتج موجود جوه أي طلب معلق لسه متنفذش في طابور الطلبات (Pending Orders).
      *
      * لو الشرطين دول تمام، بنحذفه من الـ BST ومن الـ Hash Table مع بعض.
-     * (ملحوظة: مش بنحتاج نحذفه من RecentlyViewedStack لأن كلاس أنجيل بيتجاهل
+     * (ملحوظة: مش بنحتاج نحذفه من RecentlyViewedStack لأن كلاس  بيتجاهل
      * أي ID محذوف أوتوماتيك لما بيدور عليه في الـ Hash Table وقت العرض).
      */
     public boolean removeProduct(int productId) {

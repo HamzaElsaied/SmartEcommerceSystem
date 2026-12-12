@@ -156,7 +156,7 @@ public class CustomerSystem {
     }
 
     // =========================================================================
-    // 4. إدارة عربة التسوق (Shopping Cart Management) - متوافقة مع كلاس حبيبة
+    // 4. إدارة عربة التسوق (Shopping Cart Management) - متوافقة مع كلاسة
     // =========================================================================
 
     public boolean addToCart(int productId, int quantity) {
