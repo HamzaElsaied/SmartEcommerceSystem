@@ -16,7 +16,7 @@ public class SmartEcommerceSystem {
         RecommendationSystem recommender = new RecommendationSystem(productTree);
 
         // بنبعت الداتا ستركشرز دي للادمن والكاستمر عشان الاتنين يتعاملوا معاها
-        AdminSystem admin = new AdminSystem(productTree, hashTable, ordersQueue, cart);
+        AdminSystem admin = new AdminSystem(productTree, hashTable, cart, ordersQueue);
         CustomerSystem customer = new CustomerSystem(productTree, hashTable, cart, ordersQueue, recentStack, recommender);
 
         int choice = -1;

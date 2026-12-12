@@ -1,4 +1,4 @@
-
+package smartecommercesystem;
 import java.util.Scanner;
 
 public class RecommendationSystem {
@@ -112,7 +112,6 @@ public class RecommendationSystem {
 
         product candidate = current.data;
 
-        if (candidate.getStock() > 0) {
 
             double difference;
 
@@ -139,7 +138,7 @@ public class RecommendationSystem {
                     closestProduct = candidate;
                 }
             }
-        }
+        
 
         findClosestRec(current.left, budget);
         findClosestRec(current.right, budget);
@@ -179,7 +178,7 @@ private void topKCheapestRec(BST.node current) {
 
     topKCheapestRec(current.left);
 
-    if (printed < k && current.data.getStock() > 0) {
+    if (printed < k ) {
 
         System.out.println(current.data.return_all());
 
@@ -224,7 +223,7 @@ private void topKExpensiveRec(BST.node current) {
 
     topKExpensiveRec(current.right);
 
-    if (printed < k && current.data.getStock() > 0) {
+    if (printed < k ) {
 
         System.out.println(current.data.return_all());
 

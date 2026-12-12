@@ -1,3 +1,6 @@
+
+package smartecommercesystem;
+
 public class CircularQueue {
 
     private Order[] queue; //    arrayعرفنا 
@@ -110,6 +113,20 @@ public class CircularQueue {
   
     */
     
+
+    /*
+    
+    
+    */
+    public boolean containsProduct(int productId) {
+    for (int i = 0; i < size; i++) {
+        int index = (front + i) % CAPACITY;
+        if (queue[index] != null && queue[index].containsProduct(productId)) {
+            return true;
+        }
+    }
+    return false;
+}
    
     public void display() {
         if (isEmpty()) {
