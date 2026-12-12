@@ -225,7 +225,7 @@ public class BST {//clas binary search tree =الكلاس الكبيره
         }
         display(currrent.right, level + 1);
         for (int i = 0; i < level; i++) {
-            System.out.print("");}
+           System.out.print("        ");}
         System.out.println(currrent.data.return_all());
         
         display(currrent.left, level + 1);

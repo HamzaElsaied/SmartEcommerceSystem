@@ -140,8 +140,13 @@ public class RecommendationSystem {
             }
         
 
-        findClosestRec(current.left, budget);
-        findClosestRec(current.right, budget);
+        if (candidate.getPrice() >= budget || candidate.getPrice() == closestProduct.getPrice()) {
+    findClosestRec(current.left, budget);
+}
+if (candidate.getPrice() <= budget) {
+    findClosestRec(current.right, budget);
+}
+
     }
 // Top K Cheapest
 // بتسأل عنه k وبتطبع أرخص k عدد منتجات متاح.

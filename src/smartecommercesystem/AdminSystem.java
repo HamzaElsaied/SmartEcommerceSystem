@@ -222,6 +222,10 @@ public class AdminSystem {
         System.out.println("إجمالي عدد المنتجات (Size): " + productTree.size());
         System.out.println("ارتفاع الشجرة (Height in Levels): " + productTree.height());
         System.out.println("عدد العقد الطرفية / الأوراق (Leaves): " + productTree.countLeaves());
+        System.out.println("--- Preorder ---");
+        productTree.preorder();
+        System.out.println("--- Postorder ---");
+        productTree.postorder();
 
         product minProd = productTree.findMin();
         product maxProd = productTree.findMax();
