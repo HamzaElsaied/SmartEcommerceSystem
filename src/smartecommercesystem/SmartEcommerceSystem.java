@@ -7,7 +7,7 @@ package smartecommercesystem;
  *
  * @author angeil rafaat
  */
-public class smartecommercesystem{
+public class SmartEcommerceSystem{
 
     /**
      * @param args the command line arguments
