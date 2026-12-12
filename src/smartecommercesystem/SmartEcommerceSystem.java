@@ -1,46 +1,57 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package smartecommercesystem;
-/**
- *
- * @author angeil rafaat
- */
-public class SmartEcommerceSystem{
 
-    /**
-     * @param args the command line arguments
-     */
+import java.util.Scanner;
+
+public class SmartEcommerceSystem {
+
     public static void main(String[] args) {
-        // بنعمل Hash Table و Stack
-        ProductHashTable hash = new ProductHashTable();
-        RecentlyViewedStack stack = new RecentlyViewedStack();
+        Scanner sc = new Scanner(System.in);
 
-        // بنضيف منتجات في الـ Hash Table
-        hash.insert(new product(1001, "Laptop", 15000, 5));
-        hash.insert(new product(1002, "Mouse", 300, 10));
-        hash.insert(new product(1003, "Keyboard", 500, 7));
+        // بنعرف كل الداتا ستركشرز الأساسية هنا في المين عشان السيستم كله يشتغل على نفس الداتا
+        BST productTree = new BST();
+        ProductHashTable hashTable = new ProductHashTable();
+        ShoppingCart cart = new ShoppingCart();
+        CircularQueue ordersQueue = new CircularQueue();
+        RecentlyViewedStack recentStack = new RecentlyViewedStack();
+        RecommendationSystem recommender = new RecommendationSystem(productTree);
 
-        // المستخدم شاف المنتجات دي
-        stack.recordViewedProduct(1001, hash);
-        stack.recordViewedProduct(1002, hash);
-        stack.recordViewedProduct(1003, hash);
+        // بنبعت الداتا ستركشرز دي للادمن والكاستمر عشان الاتنين يتعاملوا معاها
+        AdminSystem admin = new AdminSystem(productTree, hashTable, ordersQueue, cart);
+        CustomerSystem customer = new CustomerSystem(productTree, hashTable, cart, ordersQueue, recentStack, recommender);
 
-        // بنعرض سجل المشاهدة
-        stack.display(hash);
+        int choice = -1;
 
-        // بنطبع عدد المنتجات اللي اتسجلت
-        System.out.println("Count = " + stack.count());
+        // لوب القائمة الرئيسية عشان البرنامج يفضل شغال لحد ما اليوزر يختار يخرج
+        while (choice != 0) {
+            System.out.println("       Smart E-Commerce System           ");
+            System.out.println("=========================================");
+            System.out.println("1. Admin Mode");
+            System.out.println("2. Customer Mode");
+            System.out.println("0. Exit");
+            System.out.print("Enter your choice: ");
 
-        // بنحذف المنتج رقم 1002 من الـ Hash Table
-        hash.delete(1002);
+            // بنشيك لو اليوزر دخل رقم فعلا عشان البرنامج ميضربش ايرور
+            if (sc.hasNextInt()) {
+                choice = sc.nextInt();
+            } else {
+                sc.next(); // بنمسح الحرف الغلط من السكانر
+                System.out.println("دخل رقم صح (1 او 2 او 0)");
+                continue;
+            }
 
-        // بنعرض سجل المشاهدة بعد الحذف
-        System.out.println("After deleting product:");
-        stack.display(hash);
+            if (choice == 1) {
+                // بنفتح قائمة الادمن
+                admin.menu(sc);
+            } else if (choice == 2) {
+                // بنفتح قائمة الكاستمر
+                customer.menu(sc);
+            } else if (choice == 0) {
+                System.out.println("تم قفل البرنامج.. سلام!");
+            } else {
+                System.out.println("اختيار غلط، جرب تاني.");
+            }
+        }
+
+        sc.close();
     }
-        // TODO code application logic here
-    }
-    
-
+}
