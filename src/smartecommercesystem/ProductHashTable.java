@@ -10,10 +10,10 @@ public class ProductHashTable {
      * كل عقدة شايلة مرجع للمنتج نفسه (Product) ومؤشر للعقدة اللي بعدها في نفس الخانة
      */
     private static class HashNode {
-        Product product;
+        product product;
         HashNode next;
 
-        HashNode(Product product) {
+        HashNode(product product) {
             this.product = product;
             this.next = null;
         }
@@ -50,7 +50,7 @@ public class ProductHashTable {
      * @param product نفس كائن المنتج اللي اتضاف في الـ BST
      * @return true لو الإضافة نجحت، false لو المنتج null أو الـ ID موجود أصلاً
      */
-    public boolean insert(Product product) {
+    public boolean insert(product product) {
         if (product == null) {
             return false;
         }
@@ -80,7 +80,7 @@ public class ProductHashTable {
      * @param productId رقم المنتج المطلوب البحث عنه
      * @return كائن الـ Product لو لقيناه، أو null لو مش موجود
      */
-    public Product search(int productId) {
+    public product search(int productId) {
         int index = hash(productId);
         HashNode current = buckets[index];
 
@@ -170,7 +170,7 @@ public class ProductHashTable {
                 System.out.println("EMPTY");
             } else {
                 while (current != null) {
-                    Product p = current.product;
+                    product p = current.product;
                     System.out.print("[ID: " + p.getProductId()
                             + " | " + p.getName()
                             + " | Price: " + p.getPrice()
